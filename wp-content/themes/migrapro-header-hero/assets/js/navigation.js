@@ -8,19 +8,15 @@
 	const nav = header.querySelector('[data-primary-nav]');
 	if (!toggle || !nav) return;
 
-	const desktop = window.matchMedia('(min-width: 1051px)');
+	const desktop = window.matchMedia('(min-width: 1200px)');
 
 	const setOpen = (open, returnFocus = false) => {
 		header.classList.toggle('is-menu-open', open);
 		document.body.classList.toggle('menu-open', open);
 		toggle.setAttribute('aria-expanded', String(open));
+		toggle.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
 
-		if (open) {
-			const firstLink = nav.querySelector('a');
-			if (firstLink) window.requestAnimationFrame(() => firstLink.focus());
-		} else if (returnFocus) {
-			toggle.focus();
-		}
+		if (!open && returnFocus) toggle.focus();
 	};
 
 	toggle.addEventListener('click', () => {
@@ -28,7 +24,7 @@
 	});
 
 	nav.addEventListener('click', (event) => {
-		if (event.target.closest('a')) setOpen(false);
+		if (event.target.closest('a')) setOpen(false, true);
 	});
 
 	document.addEventListener('keydown', (event) => {

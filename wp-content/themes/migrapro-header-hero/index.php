@@ -2,7 +2,7 @@
 /**
  * Safe fallback template.
  *
- * @package Northstar_Hero
+ * @package Migrapro_Header_Hero
  */
 
 get_header();

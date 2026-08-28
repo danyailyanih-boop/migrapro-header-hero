@@ -1,0 +1,30 @@
+# WordPress runtime
+wp-content/plugins/
+wp-content/uploads/
+wp-content/mu-plugins/
+wp-content/languages/
+wp-config.php
+wordpress/
+
+# wp-now / WordPress Playground
+.wp-now/
+wordpress.sqlite
+
+# Dependencies and environment
+node_modules/
+vendor/
+.env
+.env.*
+!.env.example
+
+# Editors and OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Logs and QA output
+*.log
+qa/
+playwright-report/
+test-results/

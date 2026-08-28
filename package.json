@@ -4,14 +4,14 @@
   "private": true,
   "description": "Custom WordPress header and hero test task",
   "scripts": {
-    "start": "wp-now start --path=. --port=8881",
-    "wp:help": "wp-now --help",
+    "start": "wp-playground-cli start --path=wp-content/themes/northstar-hero --port=8881 --php=8.3 --skip-browser --login=false",
+    "wp:help": "wp-playground-cli --help",
     "check": "node scripts/check-theme.mjs"
   },
   "devDependencies": {
-    "@wp-now/wp-now": "0.1.75"
+    "@wp-playground/cli": "3.1.51"
   },
   "engines": {
-    "node": ">=20"
+    "node": ">=20 <25"
   }
 }

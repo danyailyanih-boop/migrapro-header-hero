@@ -9,6 +9,34 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+/**
+ * Trust only Cloudflare's generated preview host when the local site is tunneled.
+ * This keeps asset and admin URLs usable without changing the local database.
+ *
+ * @return string
+ */
+function northstar_forwarded_origin() {
+	$host = isset( $_SERVER['HTTP_X_FORWARDED_HOST'] ) ? strtolower( trim( wp_unslash( $_SERVER['HTTP_X_FORWARDED_HOST'] ) ) ) : '';
+	$host = explode( ',', $host )[0];
+
+	if ( ! $host || ! preg_match( '/^[a-z0-9-]+\\.trycloudflare\\.com$/', $host ) ) {
+		return '';
+	}
+
+	$_SERVER['HTTPS'] = 'on';
+	return 'https://' . $host;
+}
+
+$northstar_forwarded_origin = northstar_forwarded_origin();
+if ( $northstar_forwarded_origin ) {
+	add_filter( 'pre_option_home', function () use ( $northstar_forwarded_origin ) {
+		return $northstar_forwarded_origin;
+	} );
+	add_filter( 'pre_option_siteurl', function () use ( $northstar_forwarded_origin ) {
+		return $northstar_forwarded_origin;
+	} );
+}
+
 $northstar_theme = wp_get_theme();
 define( 'NORTHSTAR_VERSION', $northstar_theme->get( 'Version' ) ?: '1.0.0' );
 

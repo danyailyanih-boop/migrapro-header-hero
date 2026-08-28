@@ -6,7 +6,7 @@
 
 ## Live WordPress
 
-[Открыть живое демо в WordPress Playground](https://playground.wordpress.net/?blueprint-url=https%3A%2F%2Fraw.githubusercontent.com%2FMarkFlow%2Fmigrapro-header-hero%2Frefs%2Fheads%2Ffeature%2Fheader-hero%2Fblueprint.json&url=%2F&mode=seamless&storage=temp&can-save=no&login=no)
+[Открыть живое демо в WordPress Playground](https://playground.wordpress.net/?blueprint-url=https%3A%2F%2Fraw.githubusercontent.com%2Fdanyailyanih-boop%2Fmigrapro-header-hero%2Frefs%2Fheads%2Ffeature%2Fheader-hero%2Fblueprint.json&url=%2F&mode=seamless&storage=temp&can-save=no&login=no)
 
 Playground запускает настоящий WordPress latest / PHP 8.3 в браузере, устанавливает ACF, активирует тему и создаёт стандартное WP-меню. Экземпляр изолирован для каждого посетителя и не сохраняется после закрытия вкладки.
 

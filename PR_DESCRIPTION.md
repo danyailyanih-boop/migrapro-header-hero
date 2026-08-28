@@ -10,7 +10,7 @@
 
 ## Live WordPress
 
-https://playground.wordpress.net/?blueprint-url=https%3A%2F%2Fraw.githubusercontent.com%2FMarkFlow%2Fmigrapro-header-hero%2Frefs%2Fheads%2Ffeature%2Fheader-hero%2Fblueprint.json&url=%2F&mode=seamless&storage=temp&can-save=no&login=no
+https://playground.wordpress.net/?blueprint-url=https%3A%2F%2Fraw.githubusercontent.com%2Fdanyailyanih-boop%2Fmigrapro-header-hero%2Frefs%2Fheads%2Ffeature%2Fheader-hero%2Fblueprint.json&url=%2F&mode=seamless&storage=temp&can-save=no&login=no
 
 Playground создаёт отдельный временный WordPress latest / PHP 8.3 для каждого посетителя, устанавливает ACF и активирует тему.
 

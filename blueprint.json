@@ -24,7 +24,7 @@
       "step": "installTheme",
       "themeData": {
         "resource": "git:directory",
-        "url": "https://github.com/MarkFlow/migrapro-header-hero",
+        "url": "https://github.com/danyailyanih-boop/migrapro-header-hero",
         "ref": "feature/header-hero",
         "refType": "branch",
         "path": "wp-content/themes/migrapro-header-hero"

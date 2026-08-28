@@ -1,0 +1,20 @@
+{
+  "name": "migrapro-header-hero",
+  "version": "1.1.0",
+  "private": true,
+  "description": "MigraPro WordPress header and hero test task",
+  "scripts": {
+    "start": "wp-playground-cli start --path=wp-content/themes/migrapro-header-hero --blueprint=blueprint.local.json --port=8881 --php=8.3 --skip-browser --login=false",
+    "start:php74": "wp-playground-cli start --path=wp-content/themes/migrapro-header-hero --blueprint=blueprint.smoke.json --port=8883 --php=7.4 --skip-browser --login=false --reset",
+    "wp:help": "wp-playground-cli --help",
+    "check": "node scripts/check-theme.mjs",
+    "qa:browser": "node scripts/browser-qa.mjs",
+    "qa:live": "node scripts/live-preview-qa.mjs"
+  },
+  "devDependencies": {
+    "@wp-playground/cli": "3.1.51"
+  },
+  "engines": {
+    "node": ">=22 <25"
+  }
+}

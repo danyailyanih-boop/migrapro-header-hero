@@ -37,6 +37,7 @@ await send('Runtime.enable');
 await send('Page.enable');
 
 let result = null;
+let runtimeContextId = null;
 for (let attempt = 0; attempt < 120 && !result; attempt += 1) {
   for (const context of contexts.values()) {
     if (context.auxData && context.auxData.isDefault === false) continue;
@@ -55,7 +56,10 @@ for (let attempt = 0; attempt < 120 && !result; attempt += 1) {
         }))()`,
         returnByValue: true
       });
-      if (evaluation.result.value?.hero) result = evaluation.result.value;
+      if (evaluation.result.value?.hero) {
+        result = evaluation.result.value;
+        runtimeContextId = context.id;
+      }
     } catch {
       // Contexts can disappear while Playground replaces its boot screen.
     }
@@ -63,11 +67,47 @@ for (let attempt = 0; attempt < 120 && !result; attempt += 1) {
   if (!result) await new Promise((resolve) => setTimeout(resolve, 1000));
 }
 
-socket.close();
-
 if (!result) throw new Error('The WordPress hero did not render in the public Playground preview.');
 if (!result.menu || !result.theme) throw new Error('The live preview is missing the WP menu or theme stylesheet.');
 if (!result.heroText.includes('Миграционные услуги')) throw new Error('The live preview has unexpected hero content.');
 if (result.overflow !== 0) throw new Error(`The live preview has ${result.overflow}px horizontal overflow.`);
 
-console.log(`Live preview QA passed (${result.href}, ${result.title}).`);
+if (!runtimeContextId) throw new Error('The public WordPress execution context was not found.');
+
+const adminCheck = await send('Runtime.evaluate', {
+  contextId: runtimeContextId,
+  expression: `(async () => {
+    await fetch('wp-login.php', { credentials: 'include' });
+    const body = new URLSearchParams({
+      log: 'admin',
+      pwd: 'password',
+      'wp-submit': 'Log In',
+      redirect_to: new URL('wp-admin/', location.href).href,
+      testcookie: '1'
+    });
+    const login = await fetch('wp-login.php', {
+      method: 'POST',
+      credentials: 'include',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body
+    });
+    const editor = await fetch('wp-admin/post.php?post=4&action=edit', { credentials: 'include' });
+    const html = await editor.text();
+    return {
+      loginOk: login.url.includes('/wp-admin/'),
+      editorOk: editor.ok && editor.url.includes('/wp-admin/post.php'),
+      acfGroup: html.includes('group_migrapro_hero'),
+      heroImageField: html.includes('field_migrapro_hero_image')
+    };
+  })()`,
+  awaitPromise: true,
+  returnByValue: true
+});
+
+const admin = adminCheck.result.value;
+if (!admin?.loginOk || !admin.editorOk || !admin.acfGroup || !admin.heroImageField) {
+  throw new Error(`The public demo admin or ACF editor is unavailable: ${JSON.stringify(admin)}`);
+}
+
+socket.close();
+console.log(`Live preview QA passed (${result.href}, ${result.title}, demo admin + ACF).`);

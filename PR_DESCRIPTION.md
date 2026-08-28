@@ -24,6 +24,7 @@ Playground создаёт отдельный временный WordPress latest
 - Нет horizontal overflow, включая длинный ACF-контент.
 - Burger: click, outside click, Escape и возврат фокуса.
 - ACF 6.8.9 активен, группа `Первый экран` отображается в редакторе главной.
+- Demo-login и ACF-редактор проверены в публичном Playground; тема отдельно загружена на PHP 7.4.
 - Поддельный `X-Forwarded-Host` не меняет canonical и asset URLs.
 
 ## Установка

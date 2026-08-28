@@ -63,6 +63,7 @@ npm start
 ```bash
 npm run check
 npm run qa:browser
+npm run qa:live
 ```
 
 `npm run check` проверяет структуру темы, ACF-поля, использование WP Menu API, responsive image API и отсутствие небезопасных side effects при активации.
@@ -73,6 +74,8 @@ npm run qa:browser
 - 834, 390 и 360 px без horizontal overflow;
 - burger open/Escape-close;
 - рост hero и отсутствие наложений после подстановки длинного ACF-контента.
+
+`npm run qa:live` подключается к чистому Chrome с публичным Playground на порту `9224` и подтверждает загрузку WordPress, темы, hero и стандартного WP-меню.
 
 Дополнительно проверены WordPress latest / PHP 8.3, активный ACF 6.8.9 и наличие всех полей в редакторе главной. Актуальные Chrome проверены в runtime; Firefox и Safari проверены статически по используемым стандартным CSS/DOM API.
 

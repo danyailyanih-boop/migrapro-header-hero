@@ -84,6 +84,24 @@ if (result.newTabLinks.length) throw new Error(`The live preview opens new tabs:
 
 if (!runtimeContextId) throw new Error('The public WordPress execution context was not found.');
 
+const targetsBeforeClick = await send('Target.getTargets');
+const pageCountBeforeClick = targetsBeforeClick.targetInfos.filter((target) => target.type === 'page').length;
+const clickCheck = await send('Runtime.evaluate', {
+  contextId: runtimeContextId,
+  expression: `(async () => {
+    document.querySelector('.primary-menu a').click();
+    await new Promise((resolve) => setTimeout(resolve, 150));
+    return { hash: location.hash };
+  })()`,
+  awaitPromise: true,
+  returnByValue: true
+});
+const targetsAfterClick = await send('Target.getTargets');
+const pageCountAfterClick = targetsAfterClick.targetInfos.filter((target) => target.type === 'page').length;
+if (clickCheck.result.value?.hash !== '#hero' || pageCountAfterClick !== pageCountBeforeClick) {
+  throw new Error('A demo navigation click did not stay in the current WordPress tab.');
+}
+
 const adminCheck = await send('Runtime.evaluate', {
   contextId: runtimeContextId,
   expression: `(async () => {

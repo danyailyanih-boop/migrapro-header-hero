@@ -1,0 +1,17 @@
+{
+  "name": "northstar-header-hero",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Custom WordPress header and hero test task",
+  "scripts": {
+    "start": "wp-now start --path=. --port=8881",
+    "wp:help": "wp-now --help",
+    "check": "node scripts/check-theme.mjs"
+  },
+  "devDependencies": {
+    "@wp-now/wp-now": "0.1.75"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

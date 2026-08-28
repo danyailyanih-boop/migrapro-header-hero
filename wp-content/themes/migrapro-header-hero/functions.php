@@ -72,8 +72,8 @@ add_action( 'wp_enqueue_scripts', 'migrapro_enqueue_assets' );
 function migrapro_get_hero_field( $name, $default = '' ) {
 	$page_id = get_queried_object_id();
 
-	if ( function_exists( 'get_field' ) && $page_id && metadata_exists( 'post', $page_id, $name ) ) {
-		return get_field( $name, $page_id );
+	if ( $page_id && metadata_exists( 'post', $page_id, $name ) ) {
+		return function_exists( 'get_field' ) ? get_field( $name, $page_id ) : get_post_meta( $page_id, $name, true );
 	}
 
 	return $default;

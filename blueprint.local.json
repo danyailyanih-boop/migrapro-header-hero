@@ -12,11 +12,12 @@
     {
       "step": "installPlugin",
       "pluginData": {
-        "resource": "wordpress.org/plugins",
-        "slug": "advanced-custom-fields"
+        "resource": "url",
+        "url": "https://downloads.wordpress.org/plugin/advanced-custom-fields.6.8.9.zip"
       },
       "options": {
         "activate": true,
+        "targetFolderName": "advanced-custom-fields",
         "onError": "throw"
       }
     },
@@ -25,8 +26,13 @@
       "themeFolderName": "migrapro-header-hero"
     },
     {
+      "step": "writeFile",
+      "path": "/wordpress/wp-content/mu-plugins/migrapro-demo-locale.php",
+      "data": "<?php add_filter('locale', function () { return 'ru_RU'; });"
+    },
+    {
       "step": "runPHP",
-      "code": "<?php require_once '/wordpress/wp-load.php'; update_option('blogname', 'МиграПро'); $home = get_page_by_path('home'); $home_id = $home ? $home->ID : wp_insert_post(array('post_title' => 'Главная', 'post_name' => 'home', 'post_status' => 'publish', 'post_type' => 'page'), true); if (is_wp_error($home_id)) { throw new RuntimeException($home_id->get_error_message()); } update_option('show_on_front', 'page'); update_option('page_on_front', (int) $home_id); $menu = wp_get_nav_menu_object('Основное меню'); $menu_id = $menu ? $menu->term_id : wp_create_nav_menu('Основное меню'); if (is_wp_error($menu_id)) { throw new RuntimeException($menu_id->get_error_message()); } if (!wp_get_nav_menu_items($menu_id)) { foreach (array('Услуги' => 'https://migra-pro.com/uslugi', 'Работодателям' => 'https://migra-pro.com/rnr', 'О нас' => 'https://migra-pro.com/about', 'База знаний' => 'https://migra-pro.com/informaciya', 'Отзывы' => 'https://migra-pro.com/#otzyvy', 'Контакты' => 'https://migra-pro.com/#contacts') as $label => $url) { wp_update_nav_menu_item($menu_id, 0, array('menu-item-title' => $label, 'menu-item-url' => $url, 'menu-item-status' => 'publish')); } } $locations = get_theme_mod('nav_menu_locations', array()); $locations['primary'] = (int) $menu_id; set_theme_mod('nav_menu_locations', $locations); $admin = get_user_by('login', 'admin'); if ($admin) { wp_set_password('password', $admin->ID); } ?>"
+      "code": "<?php require_once '/wordpress/wp-load.php'; update_option('blogname', 'МиграПро'); update_option('WPLANG', 'ru_RU'); $home = get_page_by_path('home'); $home_id = $home ? $home->ID : wp_insert_post(array('post_title' => 'Главная', 'post_name' => 'home', 'post_status' => 'publish', 'post_type' => 'page'), true); if (is_wp_error($home_id)) { throw new RuntimeException($home_id->get_error_message()); } update_option('show_on_front', 'page'); update_option('page_on_front', (int) $home_id); $demo_url = home_url('/#hero'); foreach (array('field_migrapro_primary_url', 'field_migrapro_secondary_url', 'field_migrapro_business_url') as $field) { update_field($field, $demo_url, $home_id); } $menu = wp_get_nav_menu_object('Основное меню'); $menu_id = $menu ? $menu->term_id : wp_create_nav_menu('Основное меню'); if (is_wp_error($menu_id)) { throw new RuntimeException($menu_id->get_error_message()); } if (!wp_get_nav_menu_items($menu_id)) { foreach (array('Услуги', 'Работодателям', 'О нас', 'База знаний', 'Отзывы', 'Контакты') as $label) { wp_update_nav_menu_item($menu_id, 0, array('menu-item-title' => $label, 'menu-item-url' => $demo_url, 'menu-item-status' => 'publish')); } } $locations = get_theme_mod('nav_menu_locations', array()); $locations['primary'] = (int) $menu_id; set_theme_mod('nav_menu_locations', $locations); $admin = get_user_by('login', 'admin'); if ($admin) { wp_set_password('password', $admin->ID); } ?>"
     }
   ]
 }

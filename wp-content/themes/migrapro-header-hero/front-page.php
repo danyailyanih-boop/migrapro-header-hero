@@ -29,6 +29,12 @@ $hero_image           = migrapro_get_hero_image();
 if ( ! is_string( $title ) || '' === trim( $title ) ) {
 	$title = get_the_title() ?: 'МиграПро';
 }
+if ( ! is_string( $foreign_title ) || '' === trim( $foreign_title ) ) {
+	$foreign_title = $foreign_eyebrow ?: 'Иностранным гражданам';
+}
+if ( ! is_string( $business_title ) || '' === trim( $business_title ) ) {
+	$business_title = $business_eyebrow ?: 'Работодателям';
+}
 ?>
 <main id="main-content" class="site-main">
 	<section id="hero" class="hero" aria-labelledby="hero-title">

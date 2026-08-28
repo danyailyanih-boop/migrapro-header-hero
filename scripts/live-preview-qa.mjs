@@ -47,11 +47,18 @@ for (let attempt = 0; attempt < 120 && !result; attempt += 1) {
         expression: `(() => ({
           href: location.href,
           title: document.title,
+          lang: document.documentElement.lang,
           hero: Boolean(document.querySelector('.hero__title')),
           heroText: document.querySelector('.hero__title')?.textContent.trim() || '',
           menu: Boolean(document.querySelector('#primary-menu')),
           theme: Boolean(document.querySelector('#migrapro-main-css')),
           overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+          externalDemoLinks: [...document.querySelectorAll('.primary-menu a, .header-consultation, .hero .button')]
+            .map((link) => link.href)
+            .filter((href) => new URL(href).origin !== location.origin),
+          newTabLinks: [...document.querySelectorAll('.primary-menu a, .header-consultation, .hero .button')]
+            .filter((link) => link.target && link.target !== '_self')
+            .map((link) => link.href),
           bodyText: document.body?.innerText.slice(0, 500) || ''
         }))()`,
         returnByValue: true
@@ -70,7 +77,10 @@ for (let attempt = 0; attempt < 120 && !result; attempt += 1) {
 if (!result) throw new Error('The WordPress hero did not render in the public Playground preview.');
 if (!result.menu || !result.theme) throw new Error('The live preview is missing the WP menu or theme stylesheet.');
 if (!result.heroText.includes('Миграционные услуги')) throw new Error('The live preview has unexpected hero content.');
+if (!result.lang.toLowerCase().startsWith('ru')) throw new Error(`The live preview has incorrect language: ${result.lang}`);
 if (result.overflow !== 0) throw new Error(`The live preview has ${result.overflow}px horizontal overflow.`);
+if (result.externalDemoLinks.length) throw new Error(`The live preview opens external demo links: ${result.externalDemoLinks.join(', ')}`);
+if (result.newTabLinks.length) throw new Error(`The live preview opens new tabs: ${result.newTabLinks.join(', ')}`);
 
 if (!runtimeContextId) throw new Error('The public WordPress execution context was not found.');
 
@@ -91,13 +101,16 @@ const adminCheck = await send('Runtime.evaluate', {
       headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
       body
     });
-    const editor = await fetch('wp-admin/post.php?post=4&action=edit', { credentials: 'include' });
+    const pages = await fetch('wp-json/wp/v2/pages?slug=home', { credentials: 'include' }).then((response) => response.json());
+    const pageId = pages[0]?.id;
+    const editor = await fetch('wp-admin/post.php?post=' + pageId + '&action=edit', { credentials: 'include' });
     const html = await editor.text();
     return {
       loginOk: login.url.includes('/wp-admin/'),
       editorOk: editor.ok && editor.url.includes('/wp-admin/post.php'),
       acfGroup: html.includes('group_migrapro_hero'),
-      heroImageField: html.includes('field_migrapro_hero_image')
+      heroImageField: html.includes('field_migrapro_hero_image'),
+      pageId
     };
   })()`,
   awaitPromise: true,

@@ -54,12 +54,16 @@ const editableFields = [
   'hero_primary_url',
   'hero_secondary_label',
   'hero_secondary_url',
+  'hero_foreign_eyebrow',
   'hero_foreign_title',
   'hero_foreign_text',
+  'hero_business_eyebrow',
   'hero_business_title',
   'hero_business_text',
   'hero_business_label',
-  'hero_business_url'
+  'hero_business_url',
+  'hero_offices_text',
+  'hero_area_text'
 ];
 for (const field of editableFields) {
   if (!frontPage.includes(field)) throw new Error(`front-page.php: ${field} is not editable`);
@@ -80,10 +84,17 @@ for (const token of ['@media (min-width: 1200px)', '@media (min-width: 700px) an
   if (!css.includes(token)) throw new Error(`main.css: required responsive/accessibility rule missing (${token})`);
 }
 
-for (const blueprintFile of ['blueprint.json', 'blueprint.local.json']) {
+for (const blueprintFile of ['blueprint.json', 'blueprint.local.json', 'blueprint.smoke.json']) {
   const blueprint = JSON.parse(fs.readFileSync(path.resolve(blueprintFile), 'utf8'));
   if (blueprint.landingPage !== '/' || !Array.isArray(blueprint.steps)) {
     throw new Error(`${blueprintFile}: invalid landing page or steps`);
+  }
+  const source = JSON.stringify(blueprint);
+  if (source.includes('migra-pro.com') || !source.includes("home_url('/#hero')")) {
+    throw new Error(`${blueprintFile}: demo links must stay inside WordPress`);
+  }
+  if (!source.includes('migrapro-demo-locale.php') || !source.includes('ru_RU')) {
+    throw new Error(`${blueprintFile}: Russian locale setup is missing`);
   }
 }
 

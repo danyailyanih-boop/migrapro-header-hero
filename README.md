@@ -6,9 +6,9 @@
 
 ## Live WordPress
 
-[Открыть живое демо в WordPress Playground](https://playground.wordpress.net/?blueprint-url=https%3A%2F%2Fraw.githubusercontent.com%2Fdanyailyanih-boop%2Fmigrapro-header-hero%2Frefs%2Fheads%2Ffeature%2Fheader-hero%2Fblueprint.json&url=%2F&mode=seamless&storage=temp&can-save=no&login=no)
+[Открыть живое демо в WordPress Playground](https://playground.wordpress.net/?blueprint-url=https%3A%2F%2Fraw.githubusercontent.com%2Fdanyailyanih-boop%2Fmigrapro-header-hero%2Frefs%2Fheads%2Ffeature%2Fheader-hero%2Fblueprint.json%3Fv%3D2&url=%2F&mode=seamless&storage=temp&can-save=no&login=no)
 
-Playground запускает настоящий WordPress latest / PHP 8.3 в браузере, устанавливает ACF, активирует тему и создаёт стандартное WP-меню. Экземпляр изолирован для каждого посетителя и не сохраняется после закрытия вкладки.
+Playground запускает настоящий WordPress latest / PHP 8.3 в браузере, устанавливает ACF, активирует тему и создаёт стандартное WP-меню. В демо пункты меню и CTA ведут на внутренний `#hero`, поэтому не открывают внешние вкладки; реальные URL задаются через меню WordPress и ACF. Экземпляр изолирован для каждого посетителя и не сохраняется после закрытия вкладки.
 
 Демо-админка: добавьте `/wp-admin/` к адресу сайта внутри Playground. Логин `admin`, пароль `password`.
 
@@ -17,7 +17,7 @@ Playground запускает настоящий WordPress latest / PHP 8.3 в �
 - точная desktop-композиция по frame `Вариант 3!` и mobile-композиция 360 px;
 - шапка из двух рядов на desktop и phone/burger-состояние на планшете и мобильном;
 - меню зарегистрировано как location `primary` и выводится только через `wp_nav_menu()`;
-- все тексты, ссылки кнопок и изображение hero редактируются через локальную группу ACF;
+- всё содержимое hero, ссылки кнопок и изображение редактируются через локальную группу ACF;
 - адаптивное изображение из медиатеки через `wp_get_attachment_image()`, `srcset` и `sizes`;
 - локальные логотип, hero-фото и Inter, без критической зависимости от внешнего CDN;
 - защита от длинных заголовков, текстов, URL и подписей кнопок без наложений и horizontal overflow;
@@ -49,7 +49,7 @@ Playground запускает настоящий WordPress latest / PHP 8.3 в �
 
 ## Локальный запуск
 
-Требования: Node.js 20–24 и npm.
+Требования: Node.js 22–24 и npm.
 
 ```bash
 npm ci
@@ -75,7 +75,23 @@ npm run qa:live
 - burger open/Escape-close;
 - рост hero и отсутствие наложений после подстановки длинного ACF-контента.
 
-`npm run qa:live` подключается к чистому Chrome с публичным Playground на порту `9224` и подтверждает загрузку WordPress, темы, hero и стандартного WP-меню.
+`npm run qa:live` подключается к чистому Chrome с публичным Playground на порту `9224` и подтверждает загрузку WordPress, темы, hero, стандартного WP-меню, demo-admin и ACF.
+
+Перед browser QA запустите Chrome:
+
+```bash
+chrome --headless=new --remote-debugging-port=9223 --user-data-dir=.chrome-qa http://127.0.0.1:8881/
+npm run qa:browser
+```
+
+Для live QA используйте порт `9224` и публичную Playground-ссылку из раздела выше:
+
+```bash
+chrome --headless=new --remote-debugging-port=9224 --user-data-dir=.chrome-live "PLAYGROUND_URL"
+npm run qa:live
+```
+
+Проверка нижней границы PHP: `npm run start:php74`, затем открыть `http://127.0.0.1:8883/`.
 
 Дополнительно проверены WordPress latest / PHP 8.3, нижняя граница PHP 7.4, активный ACF 6.8.9, demo-login и наличие всех полей в редакторе главной. Актуальные Chrome проверены в runtime; Firefox и Safari проверены статически по используемым стандартным CSS/DOM API.
 
@@ -98,8 +114,11 @@ wp-content/themes/migrapro-header-hero/
 └── style.css
 ```
 
+Происхождение и условия использования изображений и шрифтов описаны в `ASSETS.md`.
+
 ## Отклонения от макета
 
 - Исправлены опечатки исходного Figma-текста: `гранжданство` → `гражданство`, `Компаниями` → `Компаниям`.
 - В mobile-карточке работодателей не выведены две случайно оставленные дублирующие кнопки с чужими подписями. Оставлена одна профильная CTA, как в desktop-версии и исходном прототипе.
 - Планшетного frame в Figma нет, поэтому состояние 700–1199 px построено как промежуточная двухколоночная композиция без наложений.
+- Светло-голубой цвет надзаголовков карточек затемнён до основного синего, чтобы текст проходил WCAG AA по контрасту.

@@ -2,7 +2,7 @@
 
 - Добавлена собственная тема `migrapro-header-hero` только с шапкой и hero-блоком по Figma.
 - Основное меню зарегистрировано как стандартное WordPress location `primary` и выводится через `wp_nav_menu()`.
-- Все тексты, три CTA и изображение hero редактируются через локальную группу Advanced Custom Fields.
+- Всё содержимое hero, три CTA и изображение редактируются через локальную группу Advanced Custom Fields.
 - Реализованы desktop, tablet и mobile layouts, доступный burger и защита от длинного контента.
 - Добавлены локальные Figma-ассеты, Inter, responsive WordPress images и theme screenshot.
 - Добавлены WordPress Playground blueprints, статические проверки и browser geometry QA.
@@ -10,9 +10,11 @@
 
 ## Live WordPress
 
-https://playground.wordpress.net/?blueprint-url=https%3A%2F%2Fraw.githubusercontent.com%2Fdanyailyanih-boop%2Fmigrapro-header-hero%2Frefs%2Fheads%2Ffeature%2Fheader-hero%2Fblueprint.json&url=%2F&mode=seamless&storage=temp&can-save=no&login=no
+https://playground.wordpress.net/?blueprint-url=https%3A%2F%2Fraw.githubusercontent.com%2Fdanyailyanih-boop%2Fmigrapro-header-hero%2Frefs%2Fheads%2Ffeature%2Fheader-hero%2Fblueprint.json%3Fv%3D2&url=%2F&mode=seamless&storage=temp&can-save=no&login=no
 
 Playground создаёт отдельный временный WordPress latest / PHP 8.3 для каждого посетителя, устанавливает ACF и активирует тему.
+
+Пункты меню и CTA в демо ведут на внутренний `#hero`, чтобы Playground не открывал внешний сайт в новых вкладках.
 
 Демо-админка: `/wp-admin/`, логин `admin`, пароль `password`.
 
@@ -36,10 +38,11 @@ Playground создаёт отдельный временный WordPress latest
 5. Назначить меню в `Внешний вид → Меню → Основное меню`.
 6. Отредактировать группу `Первый экран` на главной странице.
 
-Локально: Node.js 20–24, затем `npm ci && npm start`; сайт — `http://127.0.0.1:8881/`.
+Локально: Node.js 22–24, затем `npm ci && npm start`; сайт — `http://127.0.0.1:8881/`.
 
 ## Отклонения от макета
 
 - Исправлены две опечатки Figma: `гранжданство` и `Компаниями`.
 - Убраны две случайные дублирующие CTA в mobile-карточке работодателей; оставлена профильная кнопка, соответствующая desktop и исходному прототипу.
 - Отдельного tablet-frame нет, поэтому промежуточный layout построен адаптивно на основе desktop/mobile состояний.
+- Светло-голубой текст надзаголовков карточек затемнён до основного синего ради WCAG AA контраста.

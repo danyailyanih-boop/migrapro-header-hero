@@ -139,8 +139,15 @@ for (const viewport of viewports) {
     })`);
     assert(open.expanded === 'true' && open.menuDisplay !== 'none', `${viewport.name}: burger did not open the menu`);
     await evaluate("document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }))");
-    const closed = await evaluate("document.querySelector('[data-menu-toggle]').getAttribute('aria-expanded')");
-    assert(closed === 'false', `${viewport.name}: Escape did not close the menu`);
+    const closed = await evaluate(`({
+      expanded: document.querySelector('[data-menu-toggle]').getAttribute('aria-expanded'),
+      focusReturned: document.activeElement === document.querySelector('[data-menu-toggle]')
+    })`);
+    assert(closed.expanded === 'false', `${viewport.name}: Escape did not close the menu`);
+    assert(closed.focusReturned, `${viewport.name}: focus did not return to the burger`);
+    await evaluate("document.querySelector('[data-menu-toggle]').click(); document.body.dispatchEvent(new MouseEvent('click', { bubbles: true }))");
+    const outsideClosed = await evaluate("document.querySelector('[data-menu-toggle]').getAttribute('aria-expanded')");
+    assert(outsideClosed === 'false', `${viewport.name}: outside click did not close the menu`);
   }
 
   if (viewport.width === 360) {
@@ -187,6 +194,22 @@ for (const viewport of viewports) {
     assert(longContent.after > longContent.before, 'desktop: hero did not grow for long ACF content');
     assert(longContent.overflow === 0, 'desktop: long ACF content caused horizontal overflow');
     assert(longContent.cardInside && longContent.infoInside, 'desktop: long ACF content escaped the hero');
+
+    const longMenu = await evaluate(`(async () => {
+      document.querySelectorAll('.primary-menu a').forEach((link, index) => {
+        link.textContent = 'Очень длинный пункт меню ' + (index + 1) + ' для проверки WordPress';
+      });
+      window.dispatchEvent(new Event('resize'));
+      await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+      const header = document.querySelector('[data-site-header]');
+      return {
+        collapsed: header.classList.contains('is-menu-collapsed'),
+        overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+        burgerVisible: getComputedStyle(document.querySelector('[data-menu-toggle]')).display !== 'none'
+      };
+    })()`);
+    assert(longMenu.collapsed && longMenu.burgerVisible, 'desktop: a long WP menu did not collapse into the burger');
+    assert(longMenu.overflow === 0, 'desktop: long WP menu caused horizontal overflow');
   }
 }
 

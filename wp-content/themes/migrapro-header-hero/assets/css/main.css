@@ -22,7 +22,7 @@
 	--color-primary-light: #eaf1f6;
 	--color-accent: #cc0a0a;
 	--color-accent-dark: #a40000;
-	--color-link: #50b3ff;
+	--color-link: #1a4fb0;
 	--color-text: #1a1b1d;
 	--color-muted: #4a5560;
 	--color-border: #d7e2ec;
@@ -905,6 +905,54 @@ a {
 
 	.hero__info {
 		width: 220px;
+	}
+}
+
+@media (min-width: 1200px) {
+	.site-header.is-menu-collapsed .site-header__contacts {
+		display: none;
+	}
+
+	.site-header.is-menu-collapsed .site-header__mobile-actions {
+		display: flex;
+	}
+
+	.js .site-header.is-menu-collapsed .site-header__bottom {
+		position: absolute;
+		top: calc(100% + 8px);
+		right: 40px;
+		left: auto;
+		display: none;
+		width: min(420px, calc(100% - 80px));
+		max-height: calc(100vh - 140px);
+		padding: 10px;
+		overflow-y: auto;
+		border: 1px solid var(--color-border);
+		border-radius: 16px;
+		background: var(--color-white);
+		box-shadow: 0 16px 40px rgba(10, 30, 80, 0.18);
+	}
+
+	.js .site-header.is-menu-collapsed.is-menu-open .site-header__bottom {
+		display: block;
+	}
+
+	.site-header.is-menu-collapsed .primary-menu {
+		align-items: stretch;
+		flex-direction: column;
+		gap: 2px;
+	}
+
+	.site-header.is-menu-collapsed .primary-menu a,
+	.site-header.is-menu-collapsed .primary-menu li:first-child > a {
+		min-height: 48px;
+		padding: 10px 12px;
+		white-space: normal;
+	}
+
+	.site-header.is-menu-collapsed .primary-menu li:first-child > a::after,
+	.site-header.is-menu-collapsed .header-rating {
+		display: none;
 	}
 }
 

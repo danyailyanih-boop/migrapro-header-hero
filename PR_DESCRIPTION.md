@@ -1,34 +1,44 @@
 ## Что сделано
 
-- Добавлена собственная тема `northstar-hero` с шапкой и hero-блоком.
-- Меню зарегистрировано как стандартное WordPress location `primary` и выводится через `wp_nav_menu()`.
-- Hero редактируется через локальную ACF-группу; предусмотрен native Customizer fallback.
-- Реализованы responsive desktop/tablet/mobile состояния и доступный burger-menu.
-- Добавлены автоматический bootstrap главной страницы/меню, theme screenshot и локальный WordPress Playground.
+- Добавлена собственная тема `migrapro-header-hero` только с шапкой и hero-блоком по Figma.
+- Основное меню зарегистрировано как стандартное WordPress location `primary` и выводится через `wp_nav_menu()`.
+- Все тексты, три CTA и изображение hero редактируются через локальную группу Advanced Custom Fields.
+- Реализованы desktop, tablet и mobile layouts, доступный burger и защита от длинного контента.
+- Добавлены локальные Figma-ассеты, Inter, responsive WordPress images и theme screenshot.
+- Добавлены WordPress Playground blueprints, статические проверки и browser geometry QA.
+- Удалены небезопасная подмена URL через `X-Forwarded-Host` и side effects при активации темы.
 
-## Live URL
+## Live WordPress
 
-<!-- LIVE_URL -->
+https://playground.wordpress.net/?blueprint-url=https%3A%2F%2Fraw.githubusercontent.com%2FMarkFlow%2Fmigrapro-header-hero%2Frefs%2Fheads%2Ffeature%2Fheader-hero%2Fblueprint.json&url=%2F&mode=seamless&storage=temp&can-save=no&login=no
 
-Demo admin: `admin` / `password`.
+Playground создаёт отдельный временный WordPress latest / PHP 8.3 для каждого посетителя, устанавливает ACF и активирует тему.
+
+Демо-админка: `/wp-admin/`, логин `admin`, пароль `password`.
 
 ## Проверка
 
-- WordPress latest, PHP 8.3, ACF active.
-- Chrome screenshots: 1440×1000, 834×1112, 390×844.
-- Проверены длинный текст, containment изображения, отсутствие horizontal overflow, keyboard focus и reduced motion.
 - `npm run check`.
+- Chrome geometry: 1796, 834, 390 и 360 px.
+- Контрольные desktop/mobile координаты Figma с допуском ±2 px.
+- Нет horizontal overflow, включая длинный ACF-контент.
+- Burger: click, outside click, Escape и возврат фокуса.
+- ACF 6.8.9 активен, группа `Первый экран` отображается в редакторе главной.
+- Поддельный `X-Forwarded-Host` не меняет canonical и asset URLs.
 
 ## Установка
 
-1. Скопировать `wp-content/themes/northstar-hero` в `wp-content/themes/`.
-2. Установить и активировать Advanced Custom Fields.
-3. Активировать Northstar Header Hero.
-4. Назначить меню в `Appearance → Menus → Primary navigation`.
-5. Отредактировать поля `Hero section` на главной странице.
+1. Скопировать `wp-content/themes/migrapro-header-hero` в `wp-content/themes/`.
+2. Установить и активировать бесплатный Advanced Custom Fields.
+3. Активировать тему **MigraPro Header Hero**.
+4. Назначить главную страницу в `Настройки → Чтение`.
+5. Назначить меню в `Внешний вид → Меню → Основное меню`.
+6. Отредактировать группу `Первый экран` на главной странице.
 
 Локально: Node.js 20–24, затем `npm ci && npm start`; сайт — `http://127.0.0.1:8881/`.
 
 ## Отклонения от макета
 
-Default hero-art заменён локальной SVG-иллюстрацией, так как оригинальный asset не отдаётся через анонимный Figma API. Изображение полностью заменяемо через ACF без изменения верстки.
+- Исправлены две опечатки Figma: `гранжданство` и `Компаниями`.
+- Убраны две случайные дублирующие CTA в mobile-карточке работодателей; оставлена профильная кнопка, соответствующая desktop и исходному прототипу.
+- Отдельного tablet-frame нет, поэтому промежуточный layout построен адаптивно на основе desktop/mobile состояний.

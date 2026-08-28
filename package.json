@@ -1,12 +1,13 @@
 {
-  "name": "northstar-header-hero",
-  "version": "1.0.0",
+  "name": "migrapro-header-hero",
+  "version": "1.1.0",
   "private": true,
-  "description": "Custom WordPress header and hero test task",
+  "description": "MigraPro WordPress header and hero test task",
   "scripts": {
-    "start": "wp-playground-cli start --path=wp-content/themes/northstar-hero --port=8881 --php=8.3 --skip-browser --login=false",
+    "start": "wp-playground-cli start --path=wp-content/themes/migrapro-header-hero --blueprint=blueprint.local.json --port=8881 --php=8.3 --skip-browser --login=false",
     "wp:help": "wp-playground-cli --help",
-    "check": "node scripts/check-theme.mjs"
+    "check": "node scripts/check-theme.mjs",
+    "qa:browser": "node scripts/browser-qa.mjs"
   },
   "devDependencies": {
     "@wp-playground/cli": "3.1.51"
